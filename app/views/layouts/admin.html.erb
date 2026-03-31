@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    
+  <title>Admin - Carvalho Center</title>
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <%= csrf_meta_tags %>
+  <%= csp_meta_tag %>
+
+  <!-- 🔥 LUCIDE ICONS -->
+  <script src="https://unpkg.com/lucide@latest"></script>
+
+  <style>
+    body {
+      margin: 0;
+      font-family: Arial, sans-serif;
+      display: flex;
+    }
+
+    /* SIDEBAR */
+
+<button onclick="toggleDarkMode()" style="margin-top:20px;">
+  🌙 Dark Mode
+</button>
+.dark {
+  background: #111;
+  color: white;
+}
+
+.dark .content {
+  background: #1a1a1a;
+}
+
+.dark table {
+  background: #222;
+  color: white;
+}
+
+.dark th {
+  background: #333;
+}
+
+<script>
+function toggleDarkMode() {
+  document.body.classList.toggle('dark');
+}
+</script>
+
+<button onclick="toggleSidebar()" style="margin-bottom:20px; padding:5px 10px;">
+  ☰
+</button>
+
+.sidebar {
+  width: 220px;
+  transition: width 0.3s;
+}
+
+.sidebar.collapsed {
+  width: 70px;
+}
+
+.sidebar.collapsed a span {
+  display: none;
+}
+
+.content {
+  margin-left: 240px;
+  transition: margin-left 0.3s;
+}
+
+.content.expanded {
+  margin-left: 90px;
+}
+
+    .sidebar {
+      width: 220px;
+      height: 100vh;
+      background: #0A1F44;
+      color: white;
+      position: fixed;
+      padding: 20px;
+    }
+
+    .sidebar h2 {
+      margin-bottom: 30px;
+    }
+
+    .sidebar a {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      color: white;
+      text-decoration: none;
+      margin: 10px 0;
+      padding: 10px;
+      border-radius: 5px;
+      transition: all 0.3s ease;
+    }
+
+    .sidebar a:hover {
+      background: #1E3A8A;
+      transform: translateX(5px);
+    }
+
+    .active {
+      background: #1E3A8A;
+      font-weight: bold;
+    }
+
+    /* CONTEÚDO */
+    .content {
+      margin-left: 240px;
+      padding: 30px;
+      width: 100%;
+      background: #f4f6f9;
+      min-height: 100vh;
+    }
+  </style>
+</head>
+<script>
+function toggleSidebar() {
+  document.querySelector('.sidebar').classList.toggle('collapsed');
+  document.querySelector('.content').classList.toggle('expanded');
+}
+</script>
+<body>
+
+  <!-- SIDEBAR -->
+  <div class="sidebar">
+    <h2>⚙️ Admin</h2>
+
+    <%= link_to admin_dashboard_path, class: ("active" if current_page?(admin_dashboard_path)) do %>
+      <i data-lucide="layout-dashboard"></i> Dashboard
+    <% end %>
+
+    <%= link_to admin_produtos_path, class: ("active" if current_page?(admin_produtos_path)) do %>
+      <i data-lucide="package"></i> Produtos
+    <% end %>
+
+    <%= link_to root_path do %>
+      <i data-lucide="home"></i> Ver Loja
+    <% end %>
+  </div>
+
+  <!-- CONTEÚDO -->
+  <div class="content">
+    <%= yield %>
+  </div>
+
+  <!-- 🔥 ATIVA OS ÍCONES -->
+  <script>
+    lucide.createIcons();
+  </script>
+
+</body>
+</html>

@@ -1,0 +1,50 @@
+<div style="background: white; padding: 20px; border-radius: 10px; max-width: 500px;">
+
+<% if produto.errors.any? %>
+  <div style="color: red;">
+    <h4>Erros:</h4>
+    <ul>
+      <% produto.errors.full_messages.each do |msg| %>
+        <li><%= msg %></li>
+      <% end %>
+    </ul>
+  </div>
+<% end %>
+
+  <div>
+    <%= form.label :nome %>
+    <%= form.text_field :nome, style: "width: 100%; padding: 8px;" %>
+  </div>
+
+  <br>
+
+  <div>
+    <%= form.label :descricao %>
+    <%= form.text_area :descricao, style: "width: 100%; padding: 8px;" %>
+  </div>
+
+  <br>
+
+  <div>
+    <%= form.label :preco %>
+    <%= form.number_field :preco, step: 0.01, style: "width: 100%; padding: 8px;" %>
+  </div>
+
+  <br>
+<div>
+
+  <%= form.label :categoria %>
+  <%= form.collection_select :categoria_id, Categoria.all, :id, :nome %>
+</div>
+
+  <div>
+    <%= form.label :imagens %>
+    <%= form.file_field :imagens, multiple: true %>
+  </div>
+
+  <br>
+
+  <%= form.submit "Salvar Produto",
+  style: "background: #1E3A8A; color: white; padding: 10px; border: none; border-radius: 5px;" %>
+
+</div>

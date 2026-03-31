@@ -1,0 +1,17 @@
+<div>
+  <% @produto.imagens.each do |img| %>
+    <%= image_tag img,
+        style: "width: 100px; cursor: pointer;",
+        onclick: "trocarImagem(this)" %>
+  <% end %>
+</div>
+
+<br>
+
+<img id="imagem-principal"
+     src="<%= url_for(@produto.imagens.first) if @produto.imagens.any? %>"
+     style="width: 400px;">
+
+     <div class="zoom-container">
+  <%= image_tag @produto.imagens.first, id: "imagem-principal" %>
+</div>

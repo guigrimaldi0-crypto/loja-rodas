@@ -1,0 +1,19 @@
+<h1>📊 Dashboard</h1>
+
+<canvas id="graficoProdutos" width="400" height="200"></canvas>
+
+<script>
+const ctx = document.getElementById('graficoProdutos');
+
+new Chart(ctx, {
+  type: 'bar',
+  data: {
+    labels: ['Produtos'],
+    datasets: [{
+      label: 'Total',
+      data: [<%= @total_produtos %>],
+      borderWidth: 1
+    }]
+  }
+});
+</script>
